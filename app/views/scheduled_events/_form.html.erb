@@ -1,0 +1,41 @@
+<%# app/views/scheduled_events/_form.html.erb %>
+
+<%# Hata mesajları bloğu %>
+<% if @scheduled_event.errors.any? %>
+  <div class="alert alert-danger">
+    <h2><%= pluralize(@scheduled_event.errors.count, "error") %> prohibited this event from being saved:</h2>
+    <ul>
+      <% @scheduled_event.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%# Formun kendisi %>
+<%= form_with model: @scheduled_event do |form| %>
+  <div class="mb-3">
+    <%= form.label :title, "Başlık", class: "form-label" %>
+    <%= form.text_field :title, class: "form-control" %>
+  </div>
+
+  <%# --- BU ALANLAR EKSİKTİ --- %>
+  <div class="mb-3">
+    <%= form.label :description, "Açıklama", class: "form-label" %>
+    <%= form.text_area :description, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :scheduled_at, "Ne Zaman?", class: "form-label" %>
+    <%= form.datetime_select :scheduled_at, {}, { class: "form-control d-inline-block w-auto" } %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :google_account_id, "Hangi Google Hesabı ile?", class: "form-label" %>
+    <%= form.collection_select :google_account_id, Current.user.google_accounts, :id, :name, {}, { class: "form-select" } %>
+  </div>
+  <%# --- KODLARIN SONU --- %>
+
+  <%# Submit butonunun metnini dinamik yapalım %>
+  <%= form.submit @scheduled_event.persisted? ? "Etkinliği Güncelle" : "Etkinliği Zamanla", class: "btn btn-success" %>
+<% end %>

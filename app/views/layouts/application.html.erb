@@ -22,8 +22,11 @@
   </head>
 
   <body>
-    <%= render "shared/navbar" %>
-    <div class="container">
+    <%= render partial: "shared/navbar" %>
+
+
+    <div class="container mt-4">
+    <%= render partial: "shared/flash" %>
       <%= yield %>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-NWI13zqeoSxYoVKn2Gw6hZG2V+MPMaTwKjD0l1U5sZWzS8R/kCMM2P7d1aS9xv0n" crossorigin="anonymous"></script>

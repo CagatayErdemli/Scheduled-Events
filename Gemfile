@@ -17,8 +17,8 @@ gem "stimulus-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 
-# Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
-# gem "bcrypt", "~> 3.1.7"
+ # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
+ gem "bcrypt", "~> 3.1.7"
 gem "cssbundling-rails"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
@@ -62,3 +62,15 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+gem "omniauth-twitter", "~> 1.4"
+ gem "omniauth-rails_csrf_protection", "~> 1.0"
+
+gem "omniauth-google-oauth2"
+
+gem "google-api-client", "~> 0.53.0"
+
+gem "sidekiq", "~> 7.0"
+# 308924857357-l2e114iaa55b6ph8hgfe68vmq5lgl3ot.apps.googleusercontent.com   client id
+#
+# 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 client secret

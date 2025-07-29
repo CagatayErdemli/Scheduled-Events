@@ -1,0 +1,13 @@
+<div class="card mb-2">
+  <div class="card-body">
+    <h5 class="card-title"><%= scheduled_event.title %></h5>
+    <p class="card-text"><%= scheduled_event.description %></p>
+    <p class="card-text"><small class="text-muted">Zamanlama: <%= scheduled_event.scheduled_at.strftime("%d %B %Y, %H:%M") %></small></p>
+
+    <%= link_to "Düzenle", edit_scheduled_event_path(scheduled_event), class: "btn btn-secondary btn-sm me-2" %>
+    <%= button_to "Sil", scheduled_event_path(scheduled_event),
+          method: :delete,
+          data: { confirm: "Bu etkinliği silmek istediğinizden emin misiniz?" },
+          class: "btn btn-danger btn-sm" %>
+  </div>
+</div>
