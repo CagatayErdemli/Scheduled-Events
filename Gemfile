@@ -70,7 +70,7 @@ gem "omniauth-google-oauth2"
 
 gem "google-api-client", "~> 0.53.0"
 
-gem "sidekiq", "~> 7.0"
+gem "sidekiq", "~> 8.0"
 # 308924857357-l2e114iaa55b6ph8hgfe68vmq5lgl3ot.apps.googleusercontent.com   client id
 #
 # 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 client secret
