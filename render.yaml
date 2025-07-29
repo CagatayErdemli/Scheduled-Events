@@ -1,31 +1,18 @@
-# render.yaml
+# render.yaml (GÜNCELLENMİŞ HALİ)
 databases:
   - name: scheduled-tweets-db
     databaseName: scheduled_tweets_db
     user: scheduled_tweets_user
-    plan: free # Ücretsiz planı kullan
+    plan: free
 
 services:
   - type: web
     name: scheduled-tweets-app
-    plan: free # Ücretsiz planı kullan
-    env: ruby
-    buildCommand: "./bin/render-build.sh"
-    startCommand: "bundle exec puma -C config/puma.rb"
-    envVars:
-      - key: DATABASE_URL
-        fromDatabase:
-          name: scheduled-tweets-db
-          property: connectionString
-      - key: RAILS_MASTER_KEY
-        sync: false # Bunu Render'ın arayüzünden gireceğiz
-
-  - type: worker # Sidekiq için ayrı bir işçi servisi
-    name: sidekiq-worker
     plan: free
     env: ruby
-    buildCommand: "bundle install"
-    startCommand: "bundle exec sidekiq"
+    buildCommand: "./bin/render-build.sh"
+    # DİKKAT: startCommand değişti!
+    startCommand: "bundle exec puma -C config/puma.rb"
     envVars:
       - key: DATABASE_URL
         fromDatabase:
